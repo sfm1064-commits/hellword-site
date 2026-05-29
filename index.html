@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HellWorld — Твой любимый режим на новом уровне</title>
+    
+    <!-- SEO Optimization -->
+    <meta name="description" content="Официальный сайт гейминг сервера Анархии в Minecraft - HellWorld. Покупайте привилегии, кейсы, Hellders, получайте разбаны и доминируйте в гриферском мире!">
+    <meta name="keywords" content="Minecraft, анархия, купить донат, кейсы, Хелдеры, разбан, перенос доната, HellWorld, майнкрафт анархия">
+    <meta name="author" content="HellWorld Team">
+    <meta name="robots" content="index, follow">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Particle canvas sparks background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="page-wrapper">
+        
+        <!-- HEADER DOCK -->
+        <header class="navbar">
+            <div class="container">
+                
+                <!-- Logo -->
+                <a href="#hero" class="logo-gothic" id="main-logo">
+                    HELLWORLD
+                </a>
+                
+                <!-- Nav Links & Live Player count -->
+                <ul class="nav-links-center">
+                    <li><a href="#" class="nav-item-link" data-localize="navTelegram">Наш телеграм</a></li>
+                    <li><a href="#" class="nav-item-link" data-localize="navSupport">Поддержка</a></li>
+                    <li><a href="#" class="nav-item-link" data-localize="navTops">Топы</a></li>
+                    <li><a href="#shop-sec" class="nav-item-link" data-localize="navFaq">FAQ</a></li>
+                    
+                    <!-- Online indicator directly in Nav Row -->
+                    <li class="header-online-box">
+                        <span class="header-online-text" id="online-count-text" data-localize="onlineText">Онлайн <span>4574</span> / 15000</span>
+                        <div class="header-online-progress-bar">
+                            <div class="header-online-progress-active" id="online-progress-bar"></div>
+                        </div>
+                    </li>
+                </ul>
+                
+                <!-- Server IP Outlined Box -->
+                <!-- IP СЕРВЕРА ТУТ -->
+                <div class="header-ip-container">
+                    <div class="header-ip-box" id="ip-btn" aria-label="Copy server IP">
+                        <span class="header-ip-title">IP</span>
+                        <span class="header-ip-addr">
+                            <svg viewBox="0 0 24 24"><path d="M12 23c0-5.52-4.48-10-10-10 5.52 0 10-4.48 10-10 0 5.52 4.48 10 10 10-5.52 0-10 4.48-10 10z"/></svg>
+                            HUB.HELLWORLD.ME
+                            <svg viewBox="0 0 24 24"><path d="M12 23c0-5.52-4.48-10-10-10 5.52 0 10-4.48 10-10 0 5.52 4.48 10 10 10-5.52 0-10 4.48-10 10z"/></svg>
+                        </span>
+                    </div>
+                    <!-- Copied popup tooltip alert -->
+                    <div class="header-ip-tooltip" id="ip-tooltip">Скопировано!</div>
+                </div>
+                
+            </div>
+        </header>
+
+
+        <!-- MAIN LAYOUT -->
+        <main class="container">
+            
+            <!-- 1. HERO BANNER -->
+            <section class="hero-banner" id="hero">
+                <div class="hero-grid">
+                    
+                    <!-- Left: Tagline -->
+                    <div class="hero-left">
+                        <h2 class="hero-tagline" data-localize="heroTagline">
+                            ТВОЙ ЛЮБИМЫЙ<br>РЕЖИМ НА<br><span>НОВОМ УРОВНЕ</span>
+                        </h2>
+                    </div>
+                    
+                    <!-- Right: Dripping Anarchy Title & button -->
+                    <div class="hero-right">
+                        <h1 class="hero-anarchy-render" data-localize="heroTitleAnarchy">АНАРХИЯ</h1>
+                        <span class="hero-anarchy-sub-badge" data-localize="heroTitleSubBadge">ЯНАРХИЯ</span>
+                        <a href="#shop-sec" class="hero-banner-btn" id="hero-buy-btn" data-localize="heroBtn">Купить от 2.99 €</a>
+                    </div>
+                    
+                </div>
+            </section>
+
+
+            <!-- 2. STATISTICS CONTAINER -->
+            <section class="stats-frame">
+                <div class="stats-frame-grid">
+                    
+                    <div class="stat-item">
+                        <span class="stat-item-val" id="stat-online-val">4574</span>
+                        <span class="stat-item-title" data-localize="statOnline">ИГРОКОВ ОНЛАЙН</span>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <span class="stat-item-val">99.9%</span>
+                        <span class="stat-item-title" data-localize="statUptime">АПТАЙМ СЕРВЕРА</span>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <span class="stat-item-val">1.16 - 1.20+</span>
+                        <span class="stat-item-title" data-localize="statVersion">ВЕРСИЯ MINECRAFT</span>
+                    </div>
+                    
+                </div>
+            </section>
+
+
+            <!-- 3. STORE SECTION (TWO COLUMNS) -->
+            <section id="shop-sec" style="padding-bottom: 80px;">
+                
+                <!-- Choose Server Active Row -->
+                <div class="server-tab-row">
+                    <div class="server-select-column">
+                        <span class="block-title-small" data-localize="chooseServerLabel">Выберите сервер</span>
+                        <div class="server-badge">
+                            <div class="server-badge-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.25z"/></svg>
+                            </div>
+                            <span class="server-badge-name" data-localize="serverName">Анархия</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main column layout -->
+                <div class="store-columns-grid">
+                    
+                    <!-- LEFT SIDEBAR: CATEGORIES -->
+                    <aside class="sidebar-panel">
+                        <div class="sidebar-block">
+                            <h3 class="sidebar-title" data-localize="categoriesLabel">Категории</h3>
+                            <ul class="category-list">
+                                
+                                <!-- Category Privileges -->
+                                <li class="category-item active" data-category="privileges">
+                                    <div class="category-item-left">
+                                        <!-- Crown Icon -->
+                                        <svg class="category-item-icon" viewBox="0 0 24 24"><path d="M5 16L3 5l5 5 4-7 4 7 5-5-2 11H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"/></svg>
+                                        <span class="category-item-name" data-localize="catPrivileges">Привилегии</span>
+                                    </div>
+                                    <svg class="category-arrow-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                                </li>
+                                
+                                <!-- Category Cases -->
+                                <li class="category-item" data-category="cases">
+                                    <div class="category-item-left">
+                                        <!-- Chest Icon -->
+                                        <svg class="category-item-icon" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-1 9h-3v3h-2v-3h-3v-2h3v-3h2v3h3v2z"/></svg>
+                                        <span class="category-item-name" data-localize="catCases">Кейсы</span>
+                                    </div>
+                                    <svg class="category-arrow-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                                </li>
+                                
+                                <!-- Category Recovery -->
+                                <li class="category-item" data-category="recovery">
+                                    <div class="category-item-left">
+                                        <!-- Shield/Tools Icon -->
+                                        <svg class="category-item-icon" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 6h2v2h-2V7zm0 4h2v6h-2v-6z"/></svg>
+                                        <span class="category-item-name" data-localize="catRecovery">Восстановление</span>
+                                    </div>
+                                    <svg class="category-arrow-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                                </li>
+                                
+                                <!-- Category Unban -->
+                                <li class="category-item" data-category="unban">
+                                    <div class="category-item-left">
+                                        <!-- Lock/Gavel Icon -->
+                                        <svg class="category-item-icon" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                                        <span class="category-item-name" data-localize="catUnban">Разбан</span>
+                                    </div>
+                                    <svg class="category-arrow-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                                </li>
+                                
+                                <!-- Category Transfer -->
+                                <li class="category-item" data-category="transfer">
+                                    <div class="category-item-left">
+                                        <!-- Swap Icon -->
+                                        <svg class="category-item-icon" viewBox="0 0 24 24"><path d="M19 8l-4 4h3c0 3.31-2.69 6-6 6-1.01 0-1.97-.25-2.8-.7l-1.46 1.46C8.97 19.54 10.43 20 12 20c4.42 0 8-3.58 8-8h3l-4-4zM6 12c0-3.31 2.69-6 6-6 1.01 0 1.97.25 2.8.7l1.46-1.46C15.03 4.46 13.57 4 12 4c-4.42 0-8 3.58-8 8H1l4 4 4-4H6z"/></svg>
+                                        <span class="category-item-name" data-localize="catTransfer">Перенос доната</span>
+                                    </div>
+                                    <svg class="category-arrow-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                                </li>
+                                
+                                <!-- Category HELLDERS (replaces Coins/Sapphire) -->
+                                <li class="category-item" data-category="hellders">
+                                    <div class="category-item-left">
+                                        <!-- Star/Flame Icon -->
+                                        <svg class="category-item-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                        <span class="category-item-name" data-localize="catHellders" style="color: var(--color-gold); font-weight: 800;">HELLDERS</span>
+                                    </div>
+                                    <svg class="category-arrow-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                    </aside>
+                    
+                    <!-- RIGHT MAIN PANEL: FORM AND GOODS -->
+                    <section class="store-right-contents">
+                        
+                        <!-- Shop header panel -->
+                        <div class="shop-heading-box">
+                            <h2 class="shop-main-title" data-localize="shopTitle">ПОКУПКА ТОВАРОВ И ПРИВИЛЕГИЙ</h2>
+                            
+                            <div class="shop-controls-dock">
+                                <!-- Currency selector (€ EUR, ₽, ₴) -->
+                                <select class="control-dropdown-badge" id="cur-select" aria-label="Select currency">
+                                    <option value="EUR">€ EUR</option>
+                                    <option value="RUB">₽ RUB</option>
+                                    <option value="UAH">₴ UAH</option>
+                                </select>
+                                
+                                <!-- Language Switcher globe -->
+                                <div class="lang-badge-wrapper">
+                                    <svg class="globe-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                                    <select class="control-dropdown-badge lang-dropdown-badge" id="lang-select" aria-label="Select language">
+                                        <option value="РУС">РУС</option>
+                                        <option value="ENG">ENG</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Full Width Form Panel -->
+                        <form class="store-inline-form-panel" id="checkout-panel">
+                            <div class="inline-form-grid">
+                                
+                                <!-- NickName Input -->
+                                <div class="form-group-custom">
+                                    <label class="form-label-custom" for="username-input" data-localize="formUsernameLabel">Никнейм игрока</label>
+                                    <div class="input-wrapper-custom">
+                                        <input type="text" id="username-input" class="form-input-custom" placeholder="введите ваш ник в игре" required autocomplete="off">
+                                        <svg class="input-icon-custom" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                                    </div>
+                                </div>
+                                
+                                <!-- Item Dropdown and submit inside right column -->
+                                <div class="form-group-custom" style="display: grid; grid-template-columns: 1fr 120px; gap: 12px; align-items: flex-end;">
+                                    <div>
+                                        <label class="form-label-custom" for="item-select" data-localize="formItemLabel">Выберите товар</label>
+                                        <div class="form-select-custom">
+                                            <select id="item-select" required>
+                                                <option value="" disabled selected>Загрузка товаров...</option>
+                                            </select>
+                                            <svg class="input-icon-custom" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                                        </div>
+                                    </div>
+                                    
+                                    <button type="submit" class="modal-submit-btn" style="height: 48px; border-radius: var(--border-radius-sm);" id="submit-btn" data-localize="formSubmitBtn">
+                                        Купить
+                                    </button>
+                                </div>
+                                
+                            </div>
+                        </form>
+                        
+                        <!-- Dynamic Grid of Goods (Privileges active by default, re-rendered dynamically in app.js) -->
+                        <div class="goods-grid-system" id="goods-grid">
+                            <!-- Populated dynamically via app.js -->
+                        </div>
+                        
+                    </section>
+                    
+                </div>
+            </section>
+
+
+            <!-- 4. FAQ ACCORDION PANEL -->
+            <section class="faq-panel">
+                <div class="section-header" style="text-align:center; margin-bottom: 40px;">
+                    <h2 class="section-title" id="faq-title" data-localize="faqTitle" style="font-family: var(--font-gothic);">ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ</h2>
+                    <div class="divider"></div>
+                </div>
+                
+                <div class="faq-container" id="faq-container">
+                    
+                    <div class="faq-card">
+                        <div class="faq-header">
+                            <h3 class="faq-question" data-localize="faqQ1">Как быстро выдается купленная привилегия?</h3>
+                            <div class="faq-icon-box">
+                                <svg class="faq-icon" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                            </div>
+                        </div>
+                        <div class="faq-body">
+                            <div class="faq-content" data-localize="faqA1">
+                                Донат зачисляется на ваш аккаунт автоматически в течение 1–5 минут после успешного завершения оплаты. Перезаходить на сервер необязательно.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-card">
+                        <div class="faq-header">
+                            <h3 class="faq-question" data-localize="faqQ2">Что делать, если платеж прошел, а доната на сервере все еще нет?</h3>
+                            <div class="faq-icon-box">
+                                <svg class="faq-icon" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                            </div>
+                        </div>
+                        <div class="faq-body">
+                            <div class="faq-content" data-localize="faqA2">
+                                Проверьте правильность ввода вашего никнейма в игре. Если все верно, подождите до 15 минут. Если донат не пришел, обратитесь в нашу поддержку Telegram с чеком об оплате.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-card">
+                        <div class="faq-header">
+                            <h3 class="faq-question" data-localize="faqQ3">Какие валюты и методы оплаты вы принимают?</h3>
+                            <div class="faq-icon-box">
+                                <svg class="faq-icon" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                            </div>
+                        </div>
+                        <div class="faq-body">
+                            <div class="faq-content" data-localize="faqA3">
+                                Мы принимаем EUR, USD, RUB, UAH. Оплатить можно банковскими картами (Мир, Visa, Mastercard), СБП, кошельками QIWI, WebMoney и криптовалютой.
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+            
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-top-row">
+                    
+                    <!-- Branding description -->
+                    <div class="footer-brand-col">
+                        <a href="#" class="footer-logo">HELLWORLD</a>
+                        <p class="footer-desc" data-localize="footerDesc">
+                            HellWorld — ведущий игровой проект Анархии в Minecraft. Уникальные сражения, сбалансированная экономика, постоянные топы и отзывчивая техподдержка.
+                        </p>
+                    </div>
+                    
+                    <!-- Monitoring columns -->
+                    <div>
+                        <h4 class="footer-col-header" data-localize="footerTitleMonitoring">Мониторинг</h4>
+                        <ul class="footer-links-list">
+                            <li><a href="#">Наш телеграм</a></li>
+                            <li><a href="#">Форум игроков</a></li>
+                            <li><a href="#">Правила сервера</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Contacts columns -->
+                    <div>
+                        <h4 class="footer-col-header" data-localize="footerTitleContacts">Наши контакты</h4>
+                        <ul class="footer-links-list">
+                            <li><a href="#">Тех. поддержка Telegram</a></li>
+                            <li><a href="#">Группа ВКонтакте</a></li>
+                            <li><a href="#">Администрация сервера</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Payment columns -->
+                    <div>
+                        <h4 class="footer-col-header" data-localize="footerTitleAccept">Мы принимаем</h4>
+                        <div class="pay-brands-grid">
+                            <div class="pay-brand-badge"><span>VISA</span></div>
+                            <div class="pay-brand-badge"><span>MC</span></div>
+                            <div class="pay-brand-badge"><span>MIR</span></div>
+                            <div class="pay-brand-badge"><span>QIWI</span></div>
+                            <div class="pay-brand-badge"><span>SBP</span></div>
+                            <div class="pay-brand-badge"><span>CRYPTO</span></div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- Bottom copyrights and Mojang disclosures -->
+                <div class="footer-bottom-row">
+                    <div data-localize="footerCopyright">
+                        &copy; 2025-2026 HellWorld. Все права защищены.
+                    </div>
+                    <div style="max-width: 600px; color: var(--text-dark); line-height: 1.5; font-size: 0.75rem;">
+                        Minecraft является торговой маркой Mojang Studios. Проект HellWorld не связан и не поддерживается Mojang Studios. Все собранные средства направляются исключительно на техническую аренду и поддержку проекта.
+                    </div>
+                </div>
+                
+            </div>
+        </footer>
+
+
+        <!-- CHECKOUT POPUP DETAIL MODAL -->
+        <div class="modal-overlay" id="modal-overlay">
+            <div class="modal-window">
+                
+                <div class="modal-header">
+                    <h3 class="modal-title" data-localize="modalTitle">Оформление заказа</h3>
+                    <button class="modal-close-btn" id="modal-close" aria-label="Close modal">
+                        <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                    </button>
+                </div>
+                
+                <div class="modal-body">
+                    
+                    <!-- Product recap -->
+                    <div class="modal-summary-box">
+                        <div>
+                            <span class="summary-label" data-localize="modalSelectedLabel">Выбранный товар</span>
+                            <div class="summary-title" id="modal-item-title">Hell Shade (User: Steve)</div>
+                        </div>
+                        <div class="summary-price" id="modal-item-price">2.99 €</div>
+                    </div>
+                    
+                    <h4 class="form-label-custom" style="margin-bottom:12px;" data-localize="modalPaymentLabel">Выберите платежную систему</h4>
+                    
+                    <!-- Payment Methods selection grid -->
+                    <div class="modal-pay-grid">
+                        
+                        <div class="modal-pay-card active">
+                            <div class="placeholder-box modal-pay-card-placeholder">
+                                <span class="placeholder-text" style="font-size:0.3rem; padding:1px;">[CARD]</span>
+                            </div>
+                            <span class="modal-pay-card-name">CARD</span>
+                        </div>
+                        
+                        <div class="modal-pay-card">
+                            <div class="placeholder-box modal-pay-card-placeholder">
+                                <span class="placeholder-text" style="font-size:0.3rem; padding:1px;">[SBP]</span>
+                            </div>
+                            <span class="modal-pay-card-name">SBP</span>
+                        </div>
+                        
+                        <div class="modal-pay-card">
+                            <div class="placeholder-box modal-pay-card-placeholder">
+                                <span class="placeholder-text" style="font-size:0.3rem; padding:1px;">[CRYPTO]</span>
+                            </div>
+                            <span class="modal-pay-card-name">CRYPTO</span>
+                        </div>
+                        
+                        <div class="modal-pay-card">
+                            <div class="placeholder-box modal-pay-card-placeholder">
+                                <span class="placeholder-text" style="font-size:0.3rem; padding:1px;">[QIWI]</span>
+                            </div>
+                            <span class="modal-pay-card-name">QIWI</span>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="modal-submit-btn" id="modal-pay-btn" data-localize="modalPayBtn">
+                            Оплатить заказ
+                        </button>
+                    </div>
+                    
+                </div>
+                
+            </div>
+        </div>
+
+
+        <!-- STACKING FLOATING SYSTEM NOTIFICATIONS -->
+        <div class="notification-container" id="notification-container">
+            <!-- Toast elements slide in here -->
+        </div>
+
+    </div>
+
+    <!-- Core App JS engine -->
+    <script src="app.js"></script>
+</body>
+</html>
